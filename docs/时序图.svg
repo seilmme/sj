@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="970" viewBox="0 0 1000 970" font-family="'Microsoft YaHei','SimHei',sans-serif">
+<rect x="0" y="0" width="1000" height="970" fill="#ffffff"/>
+<text x="500.0" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1a1a1a">系统核心功能时序图</text>
+<text x="500.0" y="54" text-anchor="middle" font-size="12" fill="#666">城市空气质量监测预测系统 · 实时监测 / 短时预测 / 后台采集</text>
+<rect x="35" y="66" width="120" height="44" rx="6" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.5"/>
+<text x="95" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#1a3a6b">用户</text>
+<text x="95" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="#1a3a6b">(浏览器)</text>
+<rect x="195" y="66" width="120" height="44" rx="6" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.5"/>
+<text x="255" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#1a3a6b">前端</text>
+<text x="255" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="#1a3a6b">(ECharts)</text>
+<rect x="355" y="66" width="120" height="44" rx="6" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.5"/>
+<text x="415" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#1a3a6b">Flask 服务</text>
+<text x="415" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="#1a3a6b">(9 REST API)</text>
+<rect x="505" y="66" width="120" height="44" rx="6" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.5"/>
+<text x="565" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#1a3a6b">APScheduler</text>
+<text x="565" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="#1a3a6b">定时调度</text>
+<rect x="645" y="66" width="120" height="44" rx="6" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.5"/>
+<text x="705" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#1a3a6b">cnemc</text>
+<text x="705" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="#1a3a6b">数据源</text>
+<rect x="800" y="66" width="120" height="44" rx="6" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.5"/>
+<text x="860" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#1a3a6b">MySQL</text>
+<text x="860" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="#1a3a6b">业务库</text>
+<line x1="95" y1="112" x2="95" y2="915" stroke="#999" stroke-width="1" stroke-dasharray="5,4"/>
+<line x1="255" y1="112" x2="255" y2="915" stroke="#999" stroke-width="1" stroke-dasharray="5,4"/>
+<line x1="415" y1="112" x2="415" y2="915" stroke="#999" stroke-width="1" stroke-dasharray="5,4"/>
+<line x1="565" y1="112" x2="565" y2="915" stroke="#999" stroke-width="1" stroke-dasharray="5,4"/>
+<line x1="705" y1="112" x2="705" y2="915" stroke="#999" stroke-width="1" stroke-dasharray="5,4"/>
+<line x1="860" y1="112" x2="860" y2="915" stroke="#999" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="20" y="140" font-size="14" font-weight="700" fill="#2b6cb0">核心功能一：实时监测与历史查询</text>
+<line x1="95" y1="170" x2="255" y2="170" stroke="#333" stroke-width="1.6"/>
+<polygon points="255,165 246,170 255,175" fill="#333"/>
+<text x="175" y="162" text-anchor="middle" font-size="12" fill="#222">1 选择城市 / 打开实时监测页</text>
+<line x1="255" y1="200" x2="415" y2="200" stroke="#333" stroke-width="1.6"/>
+<polygon points="415,195 406,200 415,205" fill="#333"/>
+<text x="335" y="192" text-anchor="middle" font-size="12" fill="#222">2 GET /api/aqi/realtime?city=</text>
+<rect x="410" y="200" width="10" height="90" fill="#cfe2ff" stroke="#7aa7e0" stroke-width="0.8"/>
+<rect x="855" y="228" width="10" height="32" fill="#cfe2ff" stroke="#7aa7e0" stroke-width="0.8"/>
+<line x1="415" y1="230" x2="860" y2="230" stroke="#333" stroke-width="1.6"/>
+<polygon points="860,225 851,230 860,235" fill="#333"/>
+<text x="638" y="222" text-anchor="middle" font-size="12" fill="#222">3 查询 ads_aqi_realtime / dws 表</text>
+<line x1="860" y1="260" x2="415" y2="260" stroke="#333" stroke-width="1.6"/>
+<polygon points="415,255 424,260 415,265" fill="#333"/>
+<text x="638" y="252" text-anchor="middle" font-size="12" fill="#222">4 返回 AQI / PM2.5 / 等级</text>
+<line x1="415" y1="290" x2="255" y2="290" stroke="#333" stroke-width="1.6"/>
+<polygon points="255,285 264,290 255,295" fill="#333"/>
+<text x="335" y="282" text-anchor="middle" font-size="12" fill="#222">5 返回 JSON 数据</text>
+<line x1="255" y1="320" x2="95" y2="320" stroke="#333" stroke-width="1.6"/>
+<polygon points="95,315 104,320 95,325" fill="#333"/>
+<text x="175" y="312" text-anchor="middle" font-size="12" fill="#222">6 ECharts 渲染仪表盘/趋势/日历</text>
+<text x="20" y="420" font-size="14" font-weight="700" fill="#2b6cb0">核心功能二：短时预测查询（下一小时）</text>
+<line x1="95" y1="450" x2="255" y2="450" stroke="#333" stroke-width="1.6"/>
+<polygon points="255,445 246,450 255,455" fill="#333"/>
+<text x="175" y="442" text-anchor="middle" font-size="12" fill="#222">1 选择城市查看短时预测</text>
+<line x1="255" y1="480" x2="415" y2="480" stroke="#333" stroke-width="1.6"/>
+<polygon points="415,475 406,480 415,485" fill="#333"/>
+<text x="335" y="472" text-anchor="middle" font-size="12" fill="#222">2 GET /api/predict/next?city=</text>
+<rect x="410" y="480" width="10" height="90" fill="#cfe2ff" stroke="#7aa7e0" stroke-width="0.8"/>
+<rect x="855" y="508" width="10" height="32" fill="#cfe2ff" stroke="#7aa7e0" stroke-width="0.8"/>
+<line x1="415" y1="510" x2="860" y2="510" stroke="#333" stroke-width="1.6"/>
+<polygon points="860,505 851,510 860,515" fill="#333"/>
+<text x="638" y="502" text-anchor="middle" font-size="12" fill="#222">3 查询 ads_forecast / ads_prediction</text>
+<line x1="860" y1="540" x2="415" y2="540" stroke="#333" stroke-width="1.6"/>
+<polygon points="415,535 424,540 415,545" fill="#333"/>
+<text x="638" y="532" text-anchor="middle" font-size="12" fill="#222">4 返回预测 PM2.5 / AQI</text>
+<line x1="415" y1="570" x2="255" y2="570" stroke="#333" stroke-width="1.6"/>
+<polygon points="255,565 264,570 255,575" fill="#333"/>
+<text x="335" y="562" text-anchor="middle" font-size="12" fill="#222">5 返回 JSON 数据</text>
+<line x1="255" y1="600" x2="95" y2="600" stroke="#333" stroke-width="1.6"/>
+<polygon points="95,595 104,600 95,605" fill="#333"/>
+<text x="175" y="592" text-anchor="middle" font-size="12" fill="#222">6 ECharts 双线预测对比图</text>
+<text x="20" y="700" font-size="14" font-weight="700" fill="#2b6cb0">核心功能三：后台定时实时采集（APScheduler 驱动）</text>
+<rect x="565" y="726" width="14" height="34" fill="none" stroke="#e07b00" stroke-width="1.4"/>
+<line x1="565" y1="732" x2="579" y2="732" stroke="#e07b00" stroke-width="1.4"/>
+<polygon points="579,727 570,732 579,737" fill="#e07b00"/>
+<text x="585" y="730" font-size="11.5" fill="#a85b00">1 APScheduler 定时触发(每30min)</text>
+<rect x="560" y="726" width="10" height="102" fill="#cfe2ff" stroke="#7aa7e0" stroke-width="0.8"/>
+<line x1="565" y1="768" x2="705" y2="768" stroke="#b35900" stroke-width="1.6"/>
+<polygon points="705,763 696,768 705,773" fill="#b35900"/>
+<text x="635" y="760" text-anchor="middle" font-size="12" fill="#222">2 POST GetAllAQIPublishLive</text>
+<rect x="700" y="764" width="10" height="34" fill="#ffe0b3" stroke="#7aa7e0" stroke-width="0.8"/>
+<line x1="705" y1="802" x2="565" y2="802" stroke="#b35900" stroke-width="1.6"/>
+<polygon points="565,797 574,802 565,807" fill="#b35900"/>
+<text x="635" y="794" text-anchor="middle" font-size="12" fill="#222">3 返回 341 城 实时浓度</text>
+<line x1="565" y1="836" x2="860" y2="836" stroke="#b35900" stroke-width="1.6"/>
+<polygon points="860,831 851,836 860,841" fill="#b35900"/>
+<text x="712" y="828" text-anchor="middle" font-size="12" fill="#222">4 aggregate() 算国标 AQI 写入 ads_aqi_realtime</text>
+<rect x="855" y="832" width="10" height="30" fill="#ffe0b3" stroke="#7aa7e0" stroke-width="0.8"/>
+<rect x="565" y="864" width="14" height="34" fill="none" stroke="#e07b00" stroke-width="1.4"/>
+<line x1="565" y1="870" x2="579" y2="870" stroke="#e07b00" stroke-width="1.4"/>
+<polygon points="579,865 570,870 579,875" fill="#e07b00"/>
+<text x="585" y="868" font-size="11.5" fill="#a85b00">5 调度完成 / 更新 dim_city</text>
+<text x="20" y="950" font-size="11" fill="#888">说明：实线箭头表示同步消息调用；橙色为后台采集链路；预测查询读取离线训练固化的 ads_forecast 表，无需实时调用模型。</text>
+</svg>

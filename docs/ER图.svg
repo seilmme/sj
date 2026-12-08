@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 980" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+<rect x="0" y="0" width="1380" height="980" fill="#ffffff"/>
+<text x="690.0" y="28" text-anchor="middle" font-size="20" font-weight="500" fill="#1a202c">城市空气质量监测预测系统 · 数据库 E-R 图</text>
+<text x="690.0" y="50" text-anchor="middle" font-size="12" fill="#64748b">数据库 air_quality（MySQL 11 表）· 维度 dim_city 为城市主键，与各事实表通过 city 关联（1:N / 1:1）</text>
+<line x1="402.5" y1="300.0" x2="340.0" y2="270.6" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="355.2" y="275.3" width="32" height="18" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="371.2" y="289.3" text-anchor="middle" font-size="11" fill="#475569">1:N</text>
+<line x1="530.0" y1="300.0" x2="530.0" y2="230.0" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="514.0" y="255.0" width="32" height="18" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="530.0" y="269.0" text-anchor="middle" font-size="11" fill="#475569">1:N</text>
+<line x1="680.0" y1="312.6" x2="1060.0" y2="192.4" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="854.0" y="242.5" width="32" height="18" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="870.0" y="256.5" text-anchor="middle" font-size="11" fill="#475569">1:N</text>
+<line x1="410.0" y1="420.0" x2="340.0" y2="455.0" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="359.0" y="427.5" width="32" height="18" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="375.0" y="441.5" text-anchor="middle" font-size="11" fill="#475569">1:1</text>
+<line x1="680.0" y1="356.7" x2="1060.0" y2="348.3" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="854.0" y="342.5" width="32" height="18" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="870.0" y="356.5" text-anchor="middle" font-size="11" fill="#475569">1:1</text>
+<line x1="481.4" y1="420.0" x2="254.8" y2="700.0" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="352.1" y="550.0" width="32" height="18" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="368.1" y="564.0" text-anchor="middle" font-size="11" fill="#475569">1:N</text>
+<line x1="657.5" y1="420.0" x2="720.0" y2="449.4" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="672.8" y="424.7" width="32" height="18" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="688.8" y="438.7" text-anchor="middle" font-size="11" fill="#475569">1:N</text>
+<line x1="680.0" y1="395.3" x2="1060.0" y2="484.7" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="854.0" y="430.0" width="32" height="18" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="870.0" y="444.0" text-anchor="middle" font-size="11" fill="#475569">1:N</text>
+<line x1="870.0" y1="250.0" x2="870.0" y2="270.0" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="854.0" y="250.0" width="32" height="18" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="870.0" y="264.0" text-anchor="middle" font-size="11" fill="#475569">1:N</text>
+<rect x="40" y="40" width="300" height="320" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+<path d="M40 48 a8 8 0 0 1 8 -8 h284 a8 8 0 0 1 8 8 v18 h-300 z" fill="#3b82f6"/>
+<text x="190.0" y="62" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">ods_air_quality</text>
+<text x="54" y="84.0" font-size="11" font-weight="600" fill="#1a202c" text-decoration="underline">id</text>
+<text x="326" y="84.0" text-anchor="end" font-size="10" fill="#64748b">PK</text>
+<text x="54" y="102.0" font-size="11" fill="#1a202c">city</text>
+<text x="326" y="102.0" text-anchor="end" font-size="10" fill="#b45309">FK→dim_city</text>
+<text x="54" y="120.0" font-size="11" fill="#334155">record_time : DATETIME</text>
+<text x="54" y="138.0" font-size="11" fill="#334155">pm25 / pm10 : DOUBLE</text>
+<text x="54" y="156.0" font-size="11" fill="#334155">so2 / no2 / co / o3 : DOUBLE</text>
+<text x="54" y="174.0" font-size="11" fill="#334155">aqi : INT</text>
+<text x="54" y="192.0" font-size="11" fill="#334155">primary_pollutant : VARCHAR(50)</text>
+<text x="54" y="210.0" font-size="11" fill="#334155">temp / dewp / pres : DOUBLE</text>
+<text x="54" y="228.0" font-size="11" fill="#334155">iws / cbwd : DOUBLE/VARCHAR</text>
+<text x="54" y="246.0" font-size="11" fill="#334155">source : VARCHAR(20)</text>
+<text x="54" y="264.0" font-size="11" fill="#334155">etl_time : TIMESTAMP</text>
+<rect x="40" y="380" width="300" height="300" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
+<path d="M40 388 a8 8 0 0 1 8 -8 h284 a8 8 0 0 1 8 8 v18 h-300 z" fill="#8b5cf6"/>
+<text x="190.0" y="402" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">ads_aqi_realtime</text>
+<text x="54" y="424.0" font-size="11" font-weight="600" fill="#1a202c" text-decoration="underline">id</text>
+<text x="326" y="424.0" text-anchor="end" font-size="10" fill="#64748b">PK</text>
+<text x="54" y="442.0" font-size="11" fill="#1a202c">city</text>
+<text x="326" y="442.0" text-anchor="end" font-size="10" fill="#b45309">FK→dim_city</text>
+<text x="54" y="460.0" font-size="11" fill="#334155">province : VARCHAR(50)</text>
+<text x="54" y="478.0" font-size="11" fill="#334155">aqi : INT</text>
+<text x="54" y="496.0" font-size="11" fill="#334155">level / color : VARCHAR</text>
+<text x="54" y="514.0" font-size="11" fill="#334155">primary_pollutant : VARCHAR(50)</text>
+<text x="54" y="532.0" font-size="11" fill="#334155">pm25 / pm10 : DOUBLE</text>
+<text x="54" y="550.0" font-size="11" fill="#334155">so2 / no2 / co / o3 : DOUBLE</text>
+<text x="54" y="568.0" font-size="11" fill="#334155">temp / humidity : DOUBLE</text>
+<text x="54" y="586.0" font-size="11" fill="#334155">health_tip : VARCHAR(200)</text>
+<text x="54" y="604.0" font-size="11" fill="#334155">update_time : TIMESTAMP</text>
+<rect x="40" y="700" width="300" height="160" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
+<path d="M40 708 a8 8 0 0 1 8 -8 h284 a8 8 0 0 1 8 8 v18 h-300 z" fill="#8b5cf6"/>
+<text x="190.0" y="722" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">ads_pm25_trend</text>
+<text x="54" y="744.0" font-size="11" font-weight="600" fill="#1a202c" text-decoration="underline">id</text>
+<text x="326" y="744.0" text-anchor="end" font-size="10" fill="#64748b">PK</text>
+<text x="54" y="762.0" font-size="11" fill="#1a202c">city</text>
+<text x="326" y="762.0" text-anchor="end" font-size="10" fill="#b45309">FK→dim_city</text>
+<text x="54" y="780.0" font-size="11" fill="#334155">stat_time : VARCHAR(20)</text>
+<text x="54" y="798.0" font-size="11" fill="#334155">granularity : VARCHAR(10)</text>
+<text x="54" y="816.0" font-size="11" fill="#334155">pm25_avg / pm25_max : DOUBLE</text>
+<rect x="380" y="40" width="300" height="190" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+<path d="M380 48 a8 8 0 0 1 8 -8 h284 a8 8 0 0 1 8 8 v18 h-300 z" fill="#10b981"/>
+<text x="530.0" y="62" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">dws_air_hourly</text>
+<text x="394" y="84.0" font-size="11" font-weight="600" fill="#1a202c" text-decoration="underline">id</text>
+<text x="666" y="84.0" text-anchor="end" font-size="10" fill="#64748b">PK</text>
+<text x="394" y="102.0" font-size="11" fill="#1a202c">city</text>
+<text x="666" y="102.0" text-anchor="end" font-size="10" fill="#b45309">FK→dim_city</text>
+<text x="394" y="120.0" font-size="11" fill="#334155">stat_hour : DATETIME</text>
+<text x="394" y="138.0" font-size="11" fill="#334155">pm25_avg / pm25_max / pm25_min : DOUBLE</text>
+<text x="394" y="156.0" font-size="11" fill="#334155">aqi_avg / aqi_max : INT</text>
+<text x="394" y="174.0" font-size="11" fill="#334155">primary_pollutant : VARCHAR(50)</text>
+<rect x="380" y="300" width="300" height="120" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<path d="M380 308 a8 8 0 0 1 8 -8 h284 a8 8 0 0 1 8 8 v18 h-300 z" fill="#f59e0b"/>
+<text x="530.0" y="322" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">dim_city</text>
+<text x="394" y="344.0" font-size="11" font-weight="600" fill="#1a202c" text-decoration="underline">city</text>
+<text x="666" y="344.0" text-anchor="end" font-size="10" fill="#64748b">PK</text>
+<text x="394" y="362.0" font-size="11" fill="#334155">province : VARCHAR(50)</text>
+<text x="394" y="380.0" font-size="11" fill="#334155">latitude : DECIMAL(9,5)</text>
+<text x="394" y="398.0" font-size="11" fill="#334155">longitude : DECIMAL(9,5)</text>
+<rect x="720" y="40" width="300" height="210" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="1.5"/>
+<path d="M720 48 a8 8 0 0 1 8 -8 h284 a8 8 0 0 1 8 8 v18 h-300 z" fill="#ef4444"/>
+<text x="870.0" y="62" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">model_info</text>
+<text x="734" y="84.0" font-size="11" font-weight="600" fill="#1a202c" text-decoration="underline">id</text>
+<text x="1006" y="84.0" text-anchor="end" font-size="10" fill="#64748b">PK</text>
+<text x="734" y="102.0" font-size="11" fill="#334155">model_name : VARCHAR(50)</text>
+<text x="734" y="120.0" font-size="11" fill="#334155">ablation : VARCHAR(30)</text>
+<text x="734" y="138.0" font-size="11" fill="#334155">rmse / mae / r2 / mape : DOUBLE</text>
+<text x="734" y="156.0" font-size="11" fill="#334155">params : VARCHAR(500)</text>
+<text x="734" y="174.0" font-size="11" fill="#334155">train_time : TIMESTAMP</text>
+<text x="734" y="192.0" font-size="11" fill="#334155">is_best : INT</text>
+<rect x="720" y="270" width="300" height="150" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="1.5"/>
+<path d="M720 278 a8 8 0 0 1 8 -8 h284 a8 8 0 0 1 8 8 v18 h-300 z" fill="#ef4444"/>
+<text x="870.0" y="292" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">feature_importance</text>
+<text x="734" y="314.0" font-size="11" font-weight="600" fill="#1a202c" text-decoration="underline">id</text>
+<text x="1006" y="314.0" text-anchor="end" font-size="10" fill="#64748b">PK</text>
+<text x="734" y="332.0" font-size="11" fill="#1a202c">model_name</text>
+<text x="1006" y="332.0" text-anchor="end" font-size="10" fill="#b45309">FK→dim_city</text>
+<text x="734" y="350.0" font-size="11" fill="#334155">feature_name : VARCHAR(50)</text>
+<text x="734" y="368.0" font-size="11" fill="#334155">importance : DOUBLE</text>
+<rect x="720" y="440" width="300" height="160" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
+<path d="M720 448 a8 8 0 0 1 8 -8 h284 a8 8 0 0 1 8 8 v18 h-300 z" fill="#8b5cf6"/>
+<text x="870.0" y="462" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">ads_prediction</text>
+<text x="734" y="484.0" font-size="11" font-weight="600" fill="#1a202c" text-decoration="underline">id</text>
+<text x="1006" y="484.0" text-anchor="end" font-size="10" fill="#64748b">PK</text>
+<text x="734" y="502.0" font-size="11" fill="#1a202c">city</text>
+<text x="1006" y="502.0" text-anchor="end" font-size="10" fill="#b45309">FK→dim_city</text>
+<text x="734" y="520.0" font-size="11" fill="#334155">target_time : VARCHAR(20)</text>
+<text x="734" y="538.0" font-size="11" fill="#334155">pm25_actual : DOUBLE</text>
+<text x="734" y="556.0" font-size="11" fill="#334155">pm25_predicted : DOUBLE</text>
+<text x="734" y="574.0" font-size="11" fill="#334155">error : DOUBLE</text>
+<rect x="1060" y="40" width="300" height="210" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+<path d="M1060 48 a8 8 0 0 1 8 -8 h284 a8 8 0 0 1 8 8 v18 h-300 z" fill="#10b981"/>
+<text x="1210.0" y="62" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">dws_air_daily</text>
+<text x="1074" y="84.0" font-size="11" font-weight="600" fill="#1a202c" text-decoration="underline">id</text>
+<text x="1346" y="84.0" text-anchor="end" font-size="10" fill="#64748b">PK</text>
+<text x="1074" y="102.0" font-size="11" fill="#1a202c">city</text>
+<text x="1346" y="102.0" text-anchor="end" font-size="10" fill="#b45309">FK→dim_city</text>
+<text x="1074" y="120.0" font-size="11" fill="#334155">stat_date : DATE</text>
+<text x="1074" y="138.0" font-size="11" fill="#334155">pm25_avg / pm25_max : DOUBLE</text>
+<text x="1074" y="156.0" font-size="11" fill="#334155">aqi_avg / aqi_max : INT</text>
+<text x="1074" y="174.0" font-size="11" fill="#334155">aqi_level : VARCHAR(20)</text>
+<text x="1074" y="192.0" font-size="11" fill="#334155">is_exceeded : INT</text>
+<rect x="1060" y="270" width="300" height="150" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
+<path d="M1060 278 a8 8 0 0 1 8 -8 h284 a8 8 0 0 1 8 8 v18 h-300 z" fill="#8b5cf6"/>
+<text x="1210.0" y="292" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">ads_forecast</text>
+<text x="1074" y="314.0" font-size="11" font-weight="600" fill="#1a202c" text-decoration="underline">id</text>
+<text x="1346" y="314.0" text-anchor="end" font-size="10" fill="#64748b">PK</text>
+<text x="1074" y="332.0" font-size="11" fill="#1a202c">city</text>
+<text x="1346" y="332.0" text-anchor="end" font-size="10" fill="#b45309">FK→dim_city</text>
+<text x="1074" y="350.0" font-size="11" fill="#334155">target_time : VARCHAR(20)</text>
+<text x="1074" y="368.0" font-size="11" fill="#334155">pm25_predicted : DOUBLE</text>
+<text x="1074" y="386.0" font-size="11" fill="#334155">created_at : TIMESTAMP</text>
+<rect x="1060" y="440" width="300" height="160" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
+<path d="M1060 448 a8 8 0 0 1 8 -8 h284 a8 8 0 0 1 8 8 v18 h-300 z" fill="#8b5cf6"/>
+<text x="1210.0" y="462" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">ads_calendar</text>
+<text x="1074" y="484.0" font-size="11" font-weight="600" fill="#1a202c" text-decoration="underline">id</text>
+<text x="1346" y="484.0" text-anchor="end" font-size="10" fill="#64748b">PK</text>
+<text x="1074" y="502.0" font-size="11" fill="#1a202c">city</text>
+<text x="1346" y="502.0" text-anchor="end" font-size="10" fill="#b45309">FK→dim_city</text>
+<text x="1074" y="520.0" font-size="11" fill="#334155">stat_date : DATE</text>
+<text x="1074" y="538.0" font-size="11" fill="#334155">aqi_avg : INT</text>
+<text x="1074" y="556.0" font-size="11" fill="#334155">level / color_value : VARCHAR</text>
+<rect x="1020" y="690" width="300" height="200" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1034" y="712" font-size="12" font-weight="600" fill="#1a202c">图例（数据分层）</text>
+<rect x="1034" y="727" width="16" height="16" rx="3" fill="#f59e0b"/>
+<text x="1058" y="739" font-size="11" fill="#334155">DIM 维度层</text>
+<rect x="1034" y="753" width="16" height="16" rx="3" fill="#3b82f6"/>
+<text x="1058" y="765" font-size="11" fill="#334155">ODS 原始层</text>
+<rect x="1034" y="779" width="16" height="16" rx="3" fill="#10b981"/>
+<text x="1058" y="791" font-size="11" fill="#334155">DWS 汇总层</text>
+<rect x="1034" y="805" width="16" height="16" rx="3" fill="#8b5cf6"/>
+<text x="1058" y="817" font-size="11" fill="#334155">ADS 应用层</text>
+<rect x="1034" y="831" width="16" height="16" rx="3" fill="#ef4444"/>
+<text x="1058" y="843" font-size="11" fill="#334155">MODEL 模型层</text>
+<text x="1034" y="878" font-size="10" fill="#64748b">下划线条目为主键(PK)；FK→dim_city 表示外键关联城市维表</text>
+<rect x="680" y="1120" width="640" height="80" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="696" y="1146" font-size="12" font-weight="600" fill="#475569">Parquet 文件层（非关系表，由 Spark 读写，设计文档 §6.1）</text>
+<text x="696" y="1168" font-size="11" fill="#64748b">· dwd_air_quality：清洗后明细（DWD）　· dws_air_feature：模型特征宽表（DWS，滞后/滑动窗口特征）</text>
+<text x="696" y="1188" font-size="11" fill="#64748b">两者不在 MySQL 中，故未列入上方关系实体；特征宽表是预测建模的核心输入。</text>
+</svg>

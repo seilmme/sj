@@ -1,0 +1,52 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# ---------- 数据与模型（体积大，且原始数据集不适合入库） ----------
+raw/
+data/
+models/
+logs/
+*.parquet
+*.csv
+!src/crawler/china_cities.csv
+*_airquality.csv
+
+# ---------- 运行与构建产物 ----------
+dist/
+output/
+build/
+mysql_run/
+*.log
+
+# ---------- 文档二进制与生成缓存（论文/PPT 含个人信息，默认不入公开库） ----------
+docs/**/*.pptx
+docs/**/*.docx
+docs/**/*.png
+docs/**/*.PNG
+docs/**/.cache/
+docs/**/.slidep/
+
+# ---------- 答辩/开题材料（含真实姓名、指导教师姓名，公开库默认不入库） ----------
+docs/开题报告答辩/
+docs/期末答辩/
+docs/开题报告-填写稿.md
+docs/开题报告-填写稿.txt
+docs/第1章_选题目的意义及研究现状.docx
+docs/开题答辩讲稿.docx
+docs/项目进度汇报.docx
+
+# ---------- 本地环境与工具 ----------
+.workbuddy/
+.env
+env.local
+*.local
+
+# ---------- 系统文件 ----------
+.DS_Store
+Thumbs.db
+desktop.ini

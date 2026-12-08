@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Cpath d='M8 12h13a3 3 0 1 0-3-3M8 18h15a3 3 0 1 1-3 3M8 24h8' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>登录 · 城市空气质量监测预测系统</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css', v='2026111012') }}">
+</head>
+<body>
+  <div class="stage">
+    <!-- 左侧品牌区 -->
+    <section class="brand">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+
+      <div class="brand-top">
+        <span class="logo">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 8h11a3 3 0 1 0-3-3" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round"/>
+            <path d="M3 12h15a3 3 0 1 1-3 3" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round"/>
+            <path d="M3 16h8" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="logo-text">AirQuality Insight</span>
+      </div>
+
+      <div class="brand-main">
+        <p class="eyebrow">基于 Spark 的大数据平台</p>
+        <h1>城市空气质量<br>监测与预测系统</h1>
+        <p class="lead">
+          汇聚全国 341 个城市的真实监测数据，用 Spark 完成特征工程与
+          多模型预测，为每一次呼吸提供可解释的数据依据。
+        </p>
+        <ul class="feature">
+          <li><i></i>实时 AQI 监测 · 覆盖 31 个省级行政区</li>
+          <li><i></i>LR / RF / GBDT 三模型对比与消融实验</li>
+          <li><i></i>逐小时预测与污染日历可视化</li>
+          <li><i></i>公告预警与健康提示联动</li>
+        </ul>
+      </div>
+
+      <div class="brand-foot">
+        <span>Spark 3.3.2</span><span>Flask</span><span>ECharts</span><span>MySQL</span>
+      </div>
+    </section>
+
+    <!-- 右侧登录区 -->
+    <section class="panel">
+      <div class="panel-inner">
+        <div class="panel-head">
+          <h2>欢迎回来</h2>
+          <p>请使用系统账号登录后查看监测数据</p>
+        </div>
+
+        <div id="healthPill" class="health-pill">
+          <span class="dot"></span><span id="healthText">正在检测服务状态…</span>
+        </div>
+
+        {% if err %}
+        <div class="alert" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 7.5v5.5M12 16.2v.3" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round"/>
+          </svg>
+          <span>{{ err }}</span>
+        </div>
+        {% endif %}
+
+        {% if request.args.get('bye') %}
+        <div class="alert info" role="status">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>已安全退出，欢迎下次使用</span>
+        </div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('login') }}{% if request.args.get('next') %}?next={{ request.args.get('next') }}{% endif %}"
+              autocomplete="on" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <label class="field">
+            <span class="field-label">用户名</span>
+            <span class="field-box">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M4.8 20c0-3.6 3.2-6.2 7.2-6.2s7.2 2.6 7.2 6.2"
+                      stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <input id="username" name="username" value="{{ username }}"
+                     placeholder="请输入用户名" autocomplete="username" required autofocus>
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">密码</span>
+            <span class="field-box">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4.5" y="10" width="15" height="10" rx="2.5"
+                      stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor"
+                      stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <input id="password" name="password" type="password"
+                     placeholder="请输入密码" autocomplete="current-password" required>
+              <button type="button" id="togglePwd" class="eye" aria-label="显示密码">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M2.8 12S6.5 5.8 12 5.8 21.2 12 21.2 12 17.5 18.2 12 18.2 2.8 12 2.8 12Z"
+                        stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="2.9" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </button>
+            </span>
+          </label>
+
+          <div class="row">
+            <label class="remember">
+              <input type="checkbox" name="remember" checked>
+              <span>保持登录</span>
+            </label>
+            <span class="muted">会话有效期 8 小时</span>
+          </div>
+
+          <button class="submit" type="submit">
+            登录系统
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor"
+                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="demo-tip">
+          <b>演示账号</b>
+          <span>admin / admin123</span>
+          <em>（首次登录后可在右上角修改密码）</em>
+        </div>
+
+        <p class="copyright">毕业设计 · 城市空气质量监测预测系统 · {{ year }}</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("togglePwd");
+      var pwd = document.getElementById("password");
+      btn.addEventListener("click", function () {
+        var show = pwd.type === "password";
+        pwd.type = show ? "text" : "password";
+        btn.setAttribute("aria-label", show ? "隐藏密码" : "显示密码");
+      });
+
+      // 服务状态：登录前就能看到后端与数据库是否正常，避免盲目排错
+      fetch("/api/health").then(function (r) { return r.json(); })
+        .then(function (d) {
+          var ok = d && d.code === 200 && d.data && d.data.db;
+          var pill = document.getElementById("healthPill");
+          pill.classList.add(ok ? "ok" : "bad");
+          document.getElementById("healthText").textContent = ok
+            ? "服务运行正常 · 数据库已连接"
+            : "服务已启动，但数据库连接异常";
+        })
+        .catch(function () {
+          document.getElementById("healthPill").classList.add("bad");
+          document.getElementById("healthText").textContent = "无法连接后端服务";
+        });
+    })();
+  </script>
+</body>
+</html>

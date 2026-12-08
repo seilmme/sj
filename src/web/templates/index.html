@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Cpath d='M8 12h13a3 3 0 1 0-3-3M8 18h15a3 3 0 1 1-3 3M8 24h8' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>城市空气质量监测预测系统</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='2026112422') }}">
+</head>
+<body data-role="{{ user.role }}" data-uid="{{ user.username }}">
+<!-- ============================ 顶部公告条（类天气预报轮播） ============================ -->
+<div class="notice-strip" id="noticeStrip">
+  <div class="ns-inner">
+    <span class="ns-badge">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4.5 9.5v5a1.5 1.5 0 0 0 1.5 1.5h2l4 3.5v-15l-4 3.5H6a1.5 1.5 0 0 0-1.5 1.5Z"
+              stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M17 9.2a4 4 0 0 1 0 5.6M19.6 6.6a7.6 7.6 0 0 1 0 10.8"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      公告
+    </span>
+    <div class="ns-viewport">
+      <div class="ns-track" id="noticeTicker">
+        <span class="ns-item"><i class="ns-dot"></i>正在加载公告…</span>
+      </div>
+    </div>
+    <button class="ns-more" type="button" data-goto="notice">全部公告</button>
+  </div>
+</div>
+
+<!-- ============================ 顶栏 ============================ -->
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 8h11a3 3 0 1 0-3-3" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round"/>
+          <path d="M3 12h15a3 3 0 1 1-3 3" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round"/>
+          <path d="M3 16h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>城市空气质量监测预测系统</h1>
+        <p>Spark 批处理 · 全国 341 城实时数据 · 多模型预测</p>
+      </div>
+    </div>
+
+    <div class="appbar-tools">
+      <div class="scope" id="scopePicker">
+        <label class="mini-field">
+          <span>省份</span>
+          <select id="anaProvSel"></select>
+        </label>
+        <label class="mini-field">
+          <span>城市</span>
+          <select id="citySel"></select>
+        </label>
+      </div>
+
+      <div class="clock" id="clock">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 7.6V12l3 1.9" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round"/>
+        </svg>
+        <span>--:--:--</span>
+      </div>
+
+      <div class="user" id="userMenu">
+        <button class="user-btn" type="button" id="userBtn" aria-haspopup="true">
+          <span class="avatar">{{ user.initial }}</span>
+          <span class="user-meta">
+            <b>{{ user.name }}</b>
+            <em>{% if user.role == 'admin' %}管理员{% else %}只读用户{% endif %}</em>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="user-drop" id="userDrop">
+          <div class="ud-head">
+            <b>{{ user.name }}</b>
+            <span>@{{ user.username }}</span>
+          </div>
+          <button type="button" class="ud-item" id="btnPwd">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="4.5" y="10" width="15" height="10" rx="2.4"
+                    stroke="currentColor" stroke-width="1.6"/>
+              <path d="M8 10V7.6a4 4 0 0 1 8 0V10" stroke="currentColor"
+                    stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            修改密码
+          </button>
+          <button type="button" class="ud-item" id="btnProfile">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="8.6" r="3.4" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M5 19.4a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round"/>
+            </svg>
+            我的账号
+          </button>
+          <button type="button" class="ud-item" id="btnLogs">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 4.5h9.5L19 8v11.5H6z" stroke="currentColor" stroke-width="1.6"
+                    stroke-linejoin="round"/>
+              <path d="M9 12h7M9 15.5h5" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round"/>
+            </svg>
+            登录日志
+          </button>
+          <a class="ud-item danger" href="{{ url_for('logout') }}">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M14 5.5H6.5v13H14" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 12h8m-3-3 3 3-3 3" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            退出登录
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ 导航 ============================ -->
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="realtime">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 15a4 4 0 0 1 .8-7.9A5.2 5.2 0 0 1 15 8.2a3.9 3.9 0 0 1 1.2 7.6"
+            stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M8 18.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    实时监测
+  </button>
+  <button class="tab" data-tab="trend">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 18.5V5.5M4 18.5h16" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round"/>
+      <path d="m7 14.5 3.6-4.2 3 2.6L19 6.6" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    历史趋势
+  </button>
+  <button class="tab" data-tab="predict">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.2" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12 7.8V12l3.2 2" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round"/>
+      <path d="M18.4 5.6 20 4" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round"/>
+    </svg>
+    污染预测
+  </button>
+  <button class="tab" data-tab="calendar">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="4" y="5.6" width="16" height="14" rx="2.4" stroke="currentColor"
+            stroke-width="1.6"/>
+      <path d="M4 10h16M8.5 3.8v3.2M15.5 3.8v3.2" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    污染日历
+  </button>
+  <button class="tab" data-tab="notice">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4.5 9.5v5a1.5 1.5 0 0 0 1.5 1.5h2l4 3.5v-15l-4 3.5H6a1.5 1.5 0 0 0-1.5 1.5Z"
+            stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M17 9.2a4 4 0 0 1 0 5.6" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round"/>
+    </svg>
+    公告中心
+    <span class="tab-dot" id="noticeDot"></span>
+  </button>
+  {% if user.role == 'admin' %}
+  <button class="tab" data-tab="system">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="9" cy="8.4" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M3.6 19.2a5.6 5.6 0 0 1 10.8 0" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M16.6 7.4h4M18.6 5.4v4M17 14.6h3.2" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    系统管理
+  </button>
+  {% endif %}
+</nav>
+
+<main>
+  <!-- ======================= Tab1 实时监测 ======================= -->
+  <section id="tab-realtime" class="panel active">
+    <div class="kpis">
+      <div class="kpi">
+        <span class="kpi-ico sky">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 7.4v4.9l3.1 1.9" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="kpi-body">
+          <span class="kpi-label">当前 AQI</span>
+          <b class="kpi-value" id="kpiAqi">—</b>
+          <em class="kpi-sub" id="kpiLevel">等待数据</em>
+        </div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-ico teal">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 17.5V9m5 8.5V5.5m5 12V11m5 6.5V7.5" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="kpi-body">
+          <span class="kpi-label">PM2.5 浓度</span>
+          <b class="kpi-value" id="kpiPm25">—</b>
+          <em class="kpi-sub">μg/m³</em>
+        </div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-ico violet">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21s6.5-5.4 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.6 12 21 12 21Z"
+                  stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="12" cy="10.6" r="2.4" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </span>
+        <div class="kpi-body">
+          <span class="kpi-label">覆盖城市</span>
+          <b class="kpi-value" id="kpiCities">—</b>
+          <em class="kpi-sub">全国 31 省</em>
+        </div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-ico amber">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 8v4.4l2.8 1.7" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="kpi-body">
+          <span class="kpi-label">更新时间</span>
+          <b class="kpi-value small" id="kpiTime">—</b>
+          <em class="kpi-sub">实时采集 · 30 分钟</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="asset-bar" id="assetBar">
+      <div class="asset">
+        <span class="asset-k">历史建模记录</span>
+        <b id="asRecords">—</b>
+        <em>UCI 北京 2010-2014</em>
+      </div>
+      <div class="asset">
+        <span class="asset-k">实时覆盖城市</span>
+        <b id="asCities">—</b>
+        <em>全国 31 个省级行政区</em>
+      </div>
+      <div class="asset">
+        <span class="asset-k">最优模型 R²</span>
+        <b id="asR2">—</b>
+        <em id="asModel">等待模型评估</em>
+      </div>
+      <div class="asset">
+        <span class="asset-k">生效公告</span>
+        <b id="asNotice">—</b>
+        <em id="asNoticeSub">含预警 0 条</em>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <label class="mini-field light">省份 <select id="provSel"></select></label>
+      <label class="mini-field light">城市 <select id="citySelRt"></select></label>
+      <span class="hint">
+        <i class="live-dot"></i>数据来源：中国环境监测总站（全国真实爬取）
+      </span>
+      <button class="ghost-btn" type="button" id="btnLocate" title="读取浏览器定位并切换到所在城市">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 21s6.5-5.4 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.6 12 21 12 21Z"
+                stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <circle cx="12" cy="10.6" r="2.3" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
+        定位到我
+      </button>
+      <button class="ghost-btn" type="button" id="btnRefreshRt">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round"/>
+          <path d="M19.8 5.2v4.2h-4.2" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        刷新
+      </button>
+    </div>
+
+    <div class="grid-2-1">
+      <div class="card">
+        <div class="card-head">
+          <h3>实时空气质量</h3>
+          <span class="card-tag" id="rtTag">—</span>
+        </div>
+        <div class="rt-grid">
+          <div id="gauge" class="gauge-box"></div>
+          <div class="rt-side">
+            <div id="pollutants" class="pollutants"></div>
+            <div id="healthTip" class="health-tip"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card notice-board">
+        <div class="card-head">
+          <h3>公告速览</h3>
+          <button class="link-btn" type="button" data-goto="notice">全部</button>
+        </div>
+        <div id="noticeBoard" class="nb-list">
+          <div class="empty">暂无公告</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card brief-card">
+      <div class="card-head">
+        <h3>城市空气质量概况</h3>
+        <span class="card-sub">今日实况 · 过去 3 天 · 未来 3 天（CAMS 预报）</span>
+      </div>
+      <div class="brief-wrap">
+        <div class="brief-main">
+          <div class="brief-head">
+            <span class="brief-city" id="briefCity">—</span>
+            <span class="brief-lv" id="briefLv">—</span>
+          </div>
+          <div class="brief-aqi"><b id="briefAqi">—</b><em>AQI</em></div>
+          <p class="brief-text" id="briefText">正在获取该城市空气质量…</p>
+          <div class="brief-meta" id="briefMeta"></div>
+        </div>
+        <div class="brief-days" id="briefDays"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>全国 AQI 等级分布</h3>
+        <span class="card-sub">最新一轮采集 · 共 <b id="distTotal">—</b> 个城市</span>
+      </div>
+      <div class="dist-bar" id="distBar"></div>
+      <div class="dist-legend" id="distLegend"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>全国城市实时空气质量排行榜</h3>
+        <span class="card-sub">按 AQI 降序 · 点击城市查看详情</span>
+      </div>
+      <div class="table-wrap">
+        <table id="rankTable" class="tbl"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Tab2 历史趋势 ======================= -->
+  <section id="tab-trend" class="panel">
+    <div class="toolbar">
+      <div class="seg" id="granSeg">
+        <button class="seg-btn active" data-g="hour">小时</button>
+        <button class="seg-btn" data-g="day">日</button>
+        <button class="seg-btn" data-g="month">月</button>
+      </div>
+      <label class="mini-field light">数据范围
+        <select id="rangeSel">
+          <option value="recent">近 30 天（真实采集）</option>
+          <option value="all">数据集全量（2010-2014）</option>
+        </select>
+      </label>
+      <label class="mini-field light">起 <input type="date" id="tStart"></label>
+      <label class="mini-field light">止 <input type="date" id="tEnd"></label>
+      <button id="tQuery" class="primary-btn">查询</button>
+    </div>
+    <div class="card flush">
+      <div id="trendChart" class="chart-full"></div>
+    </div>
+    <div id="trendMeta" class="card stats"></div>
+  </section>
+
+  <!-- ======================= Tab3 污染预测 ======================= -->
+  <section id="tab-predict" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3>实际值 vs 预测值</h3>
+          <span class="card-sub">近 72 小时对比</span></div>
+        <div id="compareChart" class="chart-half"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>特征重要性 Top 15</h3>
+          <span class="card-sub">滞后特征贡献度</span></div>
+        <div id="importanceChart" class="chart-half"></div>
+      </div>
+    </div>
+
+    <div id="nextForecast" class="card forecast"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>模型评估指标</h3>
+        <span class="card-sub">LR / RF / GBDT 及消融实验</span>
+      </div>
+      <div class="table-wrap short">
+        <table id="modelTable" class="tbl"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Tab4 污染日历 ======================= -->
+  <section id="tab-calendar" class="panel">
+    <div class="toolbar">
+      <label class="mini-field light">年份 <select id="yearSel"></select></label>
+      <span class="hint">颜色越深表示当日 AQI 越高</span>
+    </div>
+    <div class="card flush">
+      <div id="calendarChart" class="chart-full"></div>
+    </div>
+    <div id="calStats" class="card stats"></div>
+    <div class="card note-card">
+      <span>近三年数据来源：Open-Meteo 历史 API（CAMS 全球大气成分再分析），
+        逐小时数据按天聚合、按国标 HJ 633-2012 计算日均 AQI；
+        近 30 天由实时链路逐小时聚合，口径略有差异属正常现象。
+        年份下拉只列出该城市有数据的年份。</span>
+    </div>
+  </section>
+
+  <!-- ======================= Tab5 公告中心 ======================= -->
+  <section id="tab-notice" class="panel">
+    <div class="toolbar notice-toolbar">
+      <div class="seg" id="noticeSeg">
+        <button class="seg-btn active" data-lv="all">全部</button>
+        <button class="seg-btn" data-lv="urgent">预警</button>
+        <button class="seg-btn" data-lv="warn">提醒</button>
+        <button class="seg-btn" data-lv="success">达标</button>
+        <button class="seg-btn" data-lv="info">通知</button>
+      </div>
+      <input class="search" id="noticeSearch" type="search" placeholder="搜索公告标题或内容…">
+      <button class="ghost-btn" type="button" id="btnReadAll">全部已读</button>
+      <button class="ghost-btn" type="button" id="btnReloadNotice">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round"/>
+          <path d="M19.8 5.2v4.2h-4.2" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        刷新
+      </button>
+      {% if user.role == 'admin' %}
+      <button class="primary-btn" type="button" id="btnNewNotice">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 5.5v13M5.5 12h13" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round"/>
+        </svg>
+        发布公告
+      </button>
+      {% endif %}
+    </div>
+
+    <div id="noticeList" class="notice-grid"></div>
+    <div id="noticePager" class="pager"></div>
+  </section>
+
+  {% if user.role == 'admin' %}
+  <!-- ======================= Tab6 系统管理（管理员） ======================= -->
+  <section id="tab-system" class="panel">
+    <div class="kpis kpis-3">
+      <div class="kpi">
+        <span class="kpi-ico sky">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="9" cy="8.4" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3.6 19.2a5.6 5.6 0 0 1 10.8 0" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="kpi-body">
+          <span class="kpi-label">账号总数</span>
+          <b class="kpi-value" id="usTotal">—</b>
+          <em class="kpi-sub">系统全部注册账号</em>
+        </div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-ico violet">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3.6 19 6.4v5.2c0 4.2-2.9 7.7-7 8.8-4.1-1.1-7-4.6-7-8.8V6.4z"
+                  stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="m9.2 12 2 2 3.6-3.8" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div class="kpi-body">
+          <span class="kpi-label">管理员</span>
+          <b class="kpi-value" id="usAdmins">—</b>
+          <em class="kpi-sub">可管理账号与公告</em>
+        </div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-ico teal">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.6"/>
+            <path d="m8.4 12.2 2.4 2.4 4.8-5" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div class="kpi-body">
+          <span class="kpi-label">启用中</span>
+          <b class="kpi-value" id="usEnabled">—</b>
+          <em class="kpi-sub">禁用账号无法登录</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input class="search" id="userSearch" type="search"
+             placeholder="搜索账号、姓名或角色…">
+      <span class="hint">禁用账号后，该用户下一次请求立即失效</span>
+      <button class="ghost-btn" type="button" id="btnReloadUser">刷新</button>
+      <button class="primary-btn" type="button" id="btnNewUser">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 5.5v13M5.5 12h13" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round"/>
+        </svg>
+        新增账号
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>账号列表</h3>
+        <span class="card-sub" id="userCount">—</span>
+      </div>
+      <div class="table-wrap">
+        <table id="userTable" class="tbl tbl-left"></table>
+      </div>
+    </div>
+
+    <div class="card note-card">
+      <b>权限说明：</b>管理员可发布/编辑/删除公告、管理账号、查看全部登录日志；
+      只读用户可浏览全部可视化看板与公告，但不能执行写操作。口令使用 Werkzeug
+      scrypt 加盐哈希存储，数据库不保留明文；连续 5 次输错将临时锁定 10 分钟。
+    </div>
+  </section>
+  {% endif %}
+</main>
+
+<footer class="site-foot">
+  <span>基于 Spark + Flask + ECharts · 毕业设计演示版</span>
+  <span class="dot-sep"></span>
+  <span id="footUser">{{ user.name }}</span>
+  <span class="dot-sep"></span>
+  <span>数据仅用于教学演示</span>
+</footer>
+
+<!-- ============================ 公告详情弹窗 ============================ -->
+<div class="modal" id="modalNotice" aria-hidden="true">
+  <div class="modal-mask" data-close="modalNotice"></div>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <span class="lv-badge" id="mnLevel">通知</span>
+        <h2 id="mnTitle">—</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close="modalNotice" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-meta" id="mnMeta"></div>
+    <div class="modal-body" id="mnContent"></div>
+    <div class="modal-foot" id="mnActions"></div>
+  </div>
+</div>
+
+<!-- ============================ 公告编辑弹窗（管理员） ============================ -->
+{% if user.role == 'admin' %}
+<div class="modal" id="modalEditor" aria-hidden="true">
+  <div class="modal-mask" data-close="modalEditor"></div>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <span class="lv-badge info">公告</span>
+        <h2 id="meTitle">发布公告</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close="modalEditor" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="meId">
+      <label class="form-row">
+        <span>标题</span>
+        <input id="meNoticeTitle" maxlength="120" placeholder="一句话说明公告要点">
+      </label>
+      <label class="form-row">
+        <span>内容</span>
+        <textarea id="meContent" rows="6" maxlength="5000"
+                  placeholder="补充影响范围、时间与建议措施…"></textarea>
+      </label>
+      <div class="form-grid">
+        <label class="form-row">
+          <span>级别</span>
+          <select id="meLevel">
+            <option value="info">通知（蓝）</option>
+            <option value="success">达标（绿）</option>
+            <option value="warn">提醒（橙）</option>
+            <option value="urgent">预警（红）</option>
+          </select>
+        </label>
+        <label class="form-row">
+          <span>关联城市</span>
+          <input id="meCity" placeholder="留空表示全国">
+        </label>
+        <label class="form-row">
+          <span>有效期至</span>
+          <input id="meExpire" type="datetime-local">
+        </label>
+        <label class="form-row">
+          <span>展示</span>
+          <select id="meTop">
+            <option value="0">普通</option>
+            <option value="1">置顶</option>
+          </select>
+        </label>
+      </div>
+      <p class="form-hint">有效期留空表示永久有效；过期后自动从前台隐藏。</p>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost-btn" type="button" data-close="modalEditor">取消</button>
+      <button class="primary-btn" type="button" id="meSave">保存并发布</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 账号编辑弹窗（管理员） ============================ -->
+<div class="modal" id="modalUser" aria-hidden="true">
+  <div class="modal-mask" data-close="modalUser"></div>
+  <div class="modal-box narrow" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <span class="lv-badge info">账号</span>
+        <h2 id="muTitle">新增账号</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close="modalUser" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="muId">
+      <label class="form-row"><span>登录账号</span>
+        <input id="muUsername" maxlength="20" autocomplete="off"
+               placeholder="3-20 位字母、数字、下划线或点"></label>
+      <label class="form-row"><span>显示名称</span>
+        <input id="muName" maxlength="50" placeholder="留空则与登录账号一致"></label>
+      <div class="form-grid">
+        <label class="form-row"><span>角色</span>
+          <select id="muRole">
+            <option value="viewer">只读用户</option>
+            <option value="admin">管理员</option>
+          </select>
+        </label>
+        <label class="form-row"><span>状态</span>
+          <select id="muStatus">
+            <option value="1">启用</option>
+            <option value="0">禁用</option>
+          </select>
+        </label>
+      </div>
+      <label class="form-row" id="muPwdRow"><span>初始密码</span>
+        <input id="muPwd" type="password" autocomplete="new-password"
+               placeholder="至少 6 位"></label>
+      <p class="form-hint" id="muHint">新建账号需设置初始密码，建议首次登录后由用户自行修改。</p>
+      <p class="form-msg" id="muMsg"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost-btn" type="button" data-close="modalUser">取消</button>
+      <button class="primary-btn" type="button" id="muSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 重置密码弹窗（管理员） ============================ -->
+<div class="modal" id="modalReset" aria-hidden="true">
+  <div class="modal-mask" data-close="modalReset"></div>
+  <div class="modal-box narrow" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div><span class="lv-badge warn">口令</span><h2>重置密码</h2></div>
+      <button class="icon-btn" type="button" data-close="modalReset" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mrId">
+      <p class="form-hint" id="mrWho">—</p>
+      <label class="form-row"><span>新密码</span>
+        <input id="mrPwd" type="password" autocomplete="new-password"
+               placeholder="至少 6 位"></label>
+      <label class="form-row"><span>确认新密码</span>
+        <input id="mrPwd2" type="password" autocomplete="new-password"></label>
+      <p class="form-hint">重置后该账号的登录失败锁定会一并解除。</p>
+      <p class="form-msg" id="mrMsg"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost-btn" type="button" data-close="modalReset">取消</button>
+      <button class="primary-btn" type="button" id="mrSave">确认重置</button>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- ============================ 修改密码弹窗 ============================ -->
+<div class="modal" id="modalPwd" aria-hidden="true">
+  <div class="modal-mask" data-close="modalPwd"></div>
+  <div class="modal-box narrow" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div><span class="lv-badge info">账号</span><h2>修改密码</h2></div>
+      <button class="icon-btn" type="button" data-close="modalPwd" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <label class="form-row"><span>原密码</span>
+        <input id="pwdOld" type="password" autocomplete="current-password"></label>
+      <label class="form-row"><span>新密码</span>
+        <input id="pwdNew" type="password" autocomplete="new-password"
+               placeholder="至少 6 位"></label>
+      <label class="form-row"><span>确认新密码</span>
+        <input id="pwdNew2" type="password" autocomplete="new-password"></label>
+      <p class="form-msg" id="pwdMsg"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost-btn" type="button" data-close="modalPwd">取消</button>
+      <button class="primary-btn" type="button" id="pwdSave">确认修改</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 我的账号 ============================ -->
+<div class="modal" id="modalProfile" aria-hidden="true">
+  <div class="modal-mask" data-close="modalProfile"></div>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <span class="lv-badge" id="pfRole">账号</span>
+        <h2>我的账号</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close="modalProfile" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="profile-hero">
+        <span class="avatar xl" id="pfAvatar">U</span>
+        <div class="profile-id">
+          <b id="pfDisplay">—</b>
+          <span id="pfUsername">@—</span>
+        </div>
+      </div>
+      <div class="profile-grid">
+        <div><span>账号角色</span><b id="pfRoleText">—</b></div>
+        <div><span>账号状态</span><b id="pfStatus">—</b></div>
+        <div><span>最近登录</span><b id="pfLast">—</b></div>
+        <div><span>累计登录</span><b id="pfCount">—</b></div>
+        <div><span>创建时间</span><b id="pfCreated">—</b></div>
+        <div><span>数据权限</span><b id="pfScope">—</b></div>
+      </div>
+      <h4 class="modal-sub">我的最近登录</h4>
+      <div class="table-wrap short">
+        <table id="pfLogs" class="tbl tbl-left"></table>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="ghost-btn" type="button" id="pfPwd">修改密码</button>
+      <button class="primary-btn" type="button" data-close="modalProfile">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 登录日志弹窗 ============================ -->
+<div class="modal" id="modalLogs" aria-hidden="true">
+  <div class="modal-mask" data-close="modalLogs"></div>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div><span class="lv-badge info">审计</span><h2>最近登录记录</h2></div>
+      <button class="icon-btn" type="button" data-close="modalLogs" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="table-wrap short"><table id="logTable" class="tbl"></table></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="{{ url_for('static', filename='js/echarts.min.js') }}"></script>
+<script>window.echarts || document.write('<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"><\/script>');</script>
+<script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+<script>window.jQuery || document.write('<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"><\/script>');</script>
+<script src="{{ url_for('static', filename='js/charts.js', v='2026112422') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js', v='2026112422') }}"></script>
+</body>
+</html>

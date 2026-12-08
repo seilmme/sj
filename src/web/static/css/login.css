@@ -1,0 +1,248 @@
+/* ============================================================
+   login.css —— 登录页专属样式
+   深色品牌区 + 浅色表单区，双栏布局；窄屏自动折叠为单栏。
+   ============================================================ */
+:root {
+  --brand: #1f6feb;
+  --brand-2: #10b3a3;
+  --ink: #10233f;
+  --muted: #6b7c93;
+  --line: #e4ebf4;
+  --danger: #d93b3b;
+  --ok: #12996b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: #eef3fa;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 100vh;
+}
+
+/* ------------------------------ 左侧品牌区 ------------------------------ */
+.brand {
+  position: relative;
+  overflow: hidden;
+  padding: 44px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #eaf3ff;
+  background:
+    radial-gradient(1000px 520px at 12% 8%, #1c4f86 0%, transparent 60%),
+    radial-gradient(760px 480px at 92% 92%, #0d6f6a 0%, transparent 62%),
+    linear-gradient(150deg, #081c33 0%, #0c2c4d 45%, #0a3f4a 100%);
+}
+
+/* 背景光斑：纯 CSS，无图片依赖，断网演示也正常 */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(10px);
+  opacity: .5;
+  animation: float 14s ease-in-out infinite;
+}
+.orb-1 { width: 340px; height: 340px; left: -80px; top: -60px;
+  background: radial-gradient(circle, rgba(56,145,255,.55), transparent 68%); }
+.orb-2 { width: 420px; height: 420px; right: -140px; bottom: -120px;
+  background: radial-gradient(circle, rgba(16,179,163,.5), transparent 68%);
+  animation-delay: -5s; }
+.orb-3 { width: 220px; height: 220px; right: 18%; top: 12%;
+  background: radial-gradient(circle, rgba(126,200,255,.38), transparent 70%);
+  animation-delay: -9s; }
+
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(14px, -22px, 0) scale(1.06); }
+}
+
+.brand-top { position: relative; display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+  backdrop-filter: blur(6px);
+}
+.logo svg { width: 23px; height: 23px; color: #7fe3d1; }
+.logo-text { font-size: 15px; letter-spacing: .12em; font-weight: 600;
+  color: rgba(234,243,255,.9); text-transform: uppercase; }
+
+.brand-main { position: relative; max-width: 520px; }
+.eyebrow {
+  display: inline-block; margin-bottom: 18px;
+  padding: 5px 12px; border-radius: 999px;
+  font-size: 12.5px; letter-spacing: .08em;
+  color: #9fe6da;
+  background: rgba(16,179,163,.14);
+  border: 1px solid rgba(16,179,163,.34);
+}
+.brand h1 {
+  font-size: 44px; line-height: 1.22; font-weight: 700; letter-spacing: -.5px;
+  color: #ffffff;
+}
+.lead {
+  margin-top: 20px; font-size: 15px; line-height: 1.85;
+  color: rgba(214,231,250,.78);
+}
+.feature { list-style: none; margin-top: 34px; display: grid; gap: 14px; }
+.feature li {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 14.5px; color: rgba(226,240,255,.88);
+}
+.feature i {
+  width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%;
+  background: rgba(16,179,163,.2);
+  border: 1px solid rgba(16,179,163,.5);
+  position: relative;
+}
+.feature i::after {
+  content: ""; position: absolute; left: 6px; top: 4px;
+  width: 6px; height: 10px;
+  border-right: 2px solid #6fe3cf; border-bottom: 2px solid #6fe3cf;
+  transform: rotate(42deg);
+}
+.brand-foot {
+  position: relative; display: flex; gap: 10px; flex-wrap: wrap;
+  font-size: 12px; color: rgba(200,222,245,.6);
+}
+.brand-foot span {
+  padding: 4px 10px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.13);
+}
+
+/* ------------------------------ 右侧表单区 ------------------------------ */
+.panel {
+  display: grid; place-items: center;
+  padding: 40px 24px;
+  background:
+    radial-gradient(700px 380px at 100% 0%, #e6f0ff 0%, transparent 60%),
+    #f7fafd;
+}
+.panel-inner { width: 100%; max-width: 396px; }
+
+.panel-head h2 { font-size: 27px; letter-spacing: -.4px; }
+.panel-head p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+.health-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 18px 0 6px;
+  padding: 6px 12px; border-radius: 999px;
+  font-size: 12.5px; color: var(--muted);
+  background: #eef3fa; border: 1px solid var(--line);
+}
+.health-pill .dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #b9c6d6;
+}
+.health-pill.ok { color: var(--ok); background: #e9f8f2; border-color: #c8ecdd; }
+.health-pill.ok .dot { background: var(--ok); box-shadow: 0 0 0 3px rgba(18,153,107,.15); }
+.health-pill.bad { color: var(--danger); background: #fdeeee; border-color: #f6d4d4; }
+.health-pill.bad .dot { background: var(--danger); }
+
+.alert {
+  display: flex; align-items: flex-start; gap: 9px;
+  margin-top: 16px; padding: 11px 13px;
+  border-radius: 10px; font-size: 13.5px; line-height: 1.5;
+  color: #9b2c2c; background: #fdecec; border: 1px solid #f6cfcf;
+}
+.alert svg { width: 18px; height: 18px; flex: 0 0 18px; margin-top: 1px; }
+.alert.info { color: #14664c; background: #e9f8f2; border-color: #c8ecdd; }
+
+form { margin-top: 22px; }
+
+.field { display: block; margin-bottom: 18px; }
+.field-label {
+  display: block; margin-bottom: 8px;
+  font-size: 13px; font-weight: 600; color: #3d5573;
+}
+.field-box {
+  display: flex; align-items: center; gap: 10px;
+  height: 48px; padding: 0 14px;
+  border-radius: 12px; background: #fff;
+  border: 1px solid var(--line);
+  transition: border-color .18s, box-shadow .18s;
+}
+.field-box:focus-within {
+  border-color: rgba(31,111,235,.55);
+  box-shadow: 0 0 0 4px rgba(31,111,235,.1);
+}
+.field-box svg { width: 19px; height: 19px; color: #90a3ba; flex: 0 0 19px; }
+.field-box input {
+  flex: 1; min-width: 0; height: 100%;
+  border: none; outline: none; background: transparent;
+  font-size: 14.5px; color: var(--ink); font-family: inherit;
+}
+.field-box input::placeholder { color: #a9b8ca; }
+
+.eye {
+  border: none; background: transparent; cursor: pointer;
+  display: grid; place-items: center; padding: 4px; border-radius: 6px;
+  color: #90a3ba;
+}
+.eye:hover { background: #f1f5fb; color: #4b6b90; }
+
+.row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 4px 0 22px; font-size: 13px;
+}
+.remember { display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  color: #46618a; }
+.remember input { width: 15px; height: 15px; accent-color: var(--brand); }
+.muted { color: var(--muted); font-size: 12.5px; }
+
+.submit {
+  width: 100%; height: 50px; border: none; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 15.5px; font-weight: 600; letter-spacing: .02em;
+  color: #fff; cursor: pointer; font-family: inherit;
+  background: linear-gradient(120deg, #1f6feb, #2a8bf2 55%, #10b3a3);
+  box-shadow: 0 10px 24px -8px rgba(31,111,235,.6);
+  transition: transform .16s, box-shadow .16s, filter .16s;
+}
+.submit svg { width: 19px; height: 19px; transition: transform .16s; }
+.submit:hover { transform: translateY(-1px); filter: saturate(1.06);
+  box-shadow: 0 14px 28px -10px rgba(31,111,235,.66); }
+.submit:hover svg { transform: translateX(3px); }
+.submit:active { transform: translateY(0); }
+
+.demo-tip {
+  margin-top: 20px; padding: 12px 14px; border-radius: 10px;
+  background: #f2f6fc; border: 1px dashed #cfdcec;
+  font-size: 12.5px; color: var(--muted); line-height: 1.7;
+}
+.demo-tip b { color: #37557a; margin-right: 6px; }
+.demo-tip span {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: #1f4c86; background: #e6eefb; padding: 2px 6px; border-radius: 5px;
+}
+.demo-tip em { display: block; font-style: normal; color: #93a4b8; margin-top: 2px; }
+
+.copyright { margin-top: 26px; text-align: center; font-size: 12px; color: #a3b1c3; }
+
+/* ------------------------------ 响应式 ------------------------------ */
+@media (max-width: 980px) {
+  .stage { grid-template-columns: 1fr; }
+  .brand { padding: 34px 28px 30px; }
+  .brand h1 { font-size: 32px; }
+  .lead { margin-top: 14px; }
+  .feature { display: none; }
+  .brand-foot { margin-top: 22px; }
+  .panel { padding: 32px 20px 44px; }
+}
+
+@media (max-width: 560px) {
+  .brand { padding: 26px 20px; }
+  .brand h1 { font-size: 26px; }
+  .brand-main { margin-top: 24px; }
+  .panel-inner { max-width: 100%; }
+}

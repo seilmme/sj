@@ -1,0 +1,168 @@
+{
+  "base": "http://127.0.0.1:5000",
+  "time": "2026-10-27 10:53:09",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "pass_rate": 100.0,
+  "avg_ms": 38,
+  "max_ms": 193,
+  "by_type": {
+    "T1 实时监测": {
+      "total": 2,
+      "passed": 2
+    },
+    "T2 历史分析": {
+      "total": 2,
+      "passed": 2
+    },
+    "T3 预测服务": {
+      "total": 2,
+      "passed": 2
+    },
+    "T4 模型评估": {
+      "total": 2,
+      "passed": 2
+    },
+    "T5 系统支撑": {
+      "total": 2,
+      "passed": 2
+    }
+  },
+  "page": {
+    "no": "-",
+    "name": "首页",
+    "path": "/",
+    "type": "页面路由",
+    "status": 200,
+    "code": null,
+    "ms": 2,
+    "passed": true,
+    "detail": "首页模板渲染正常"
+  },
+  "rows": [
+    {
+      "no": "A1",
+      "name": "实时 AQI 详情",
+      "path": "/api/aqi/realtime",
+      "type": "T1 实时监测",
+      "status": 200,
+      "code": 200,
+      "ms": 26,
+      "passed": true,
+      "detail": "北京市 AQI=18 优 首要污染物=None"
+    },
+    {
+      "no": "A2",
+      "name": "全国城市排行榜",
+      "path": "/api/aqi/cities",
+      "type": "T1 实时监测",
+      "status": 200,
+      "code": 200,
+      "ms": 11,
+      "passed": true,
+      "detail": "341 城，AQI 区间 14~500"
+    },
+    {
+      "no": "A3",
+      "name": "历史趋势",
+      "path": "/api/trend",
+      "type": "T2 历史分析",
+      "status": 200,
+      "code": 200,
+      "ms": 32,
+      "passed": true,
+      "detail": "北京 day 粒度 1882 个点"
+    },
+    {
+      "no": "A6",
+      "name": "污染日历",
+      "path": "/api/calendar",
+      "type": "T2 历史分析",
+      "status": 200,
+      "code": 200,
+      "ms": 10,
+      "passed": true,
+      "detail": "365 天，覆盖 6 个等级"
+    },
+    {
+      "no": "A4",
+      "name": "下一小时预测",
+      "path": "/api/predict/next",
+      "type": "T3 预测服务",
+      "status": 200,
+      "code": 200,
+      "ms": 3,
+      "passed": true,
+      "detail": "预测 203.67 μg/m³（重度污染），目标 2026-10-20 00:00:00，滞后 178.9h"
+    },
+    {
+      "no": "A5",
+      "name": "实际 vs 预测",
+      "path": "/api/predict/compare",
+      "type": "T3 预测服务",
+      "status": 200,
+      "code": 200,
+      "ms": 4,
+      "passed": true,
+      "detail": "72 个点，平均绝对误差 6.68 μg/m³"
+    },
+    {
+      "no": "A7",
+      "name": "模型评估指标",
+      "path": "/api/model/info",
+      "type": "T4 模型评估",
+      "status": 200,
+      "code": 200,
+      "ms": 3,
+      "passed": true,
+      "detail": "12 组实验，最高 R²=0.9827，最优 LinearRegression"
+    },
+    {
+      "no": "A8",
+      "name": "特征重要性",
+      "path": "/api/model/importance",
+      "type": "T4 模型评估",
+      "status": 200,
+      "code": 200,
+      "ms": 4,
+      "passed": true,
+      "detail": "RF-近期 Top15，首位 pm25_roll_mean_3"
+    },
+    {
+      "no": "A9",
+      "name": "系统总览",
+      "path": "/api/overview",
+      "type": "T5 系统支撑",
+      "status": 200,
+      "code": 200,
+      "ms": 99,
+      "passed": true,
+      "detail": "历史 534,864 条 / 在线 341 城 / 年份 7 个"
+    },
+    {
+      "no": "A10",
+      "name": "分析城市字典",
+      "path": "/api/cities/analysis",
+      "type": "T5 系统支撑",
+      "status": 200,
+      "code": 200,
+      "ms": 193,
+      "passed": true,
+      "detail": "341 城 / 31 省"
+    }
+  ],
+  "extras": [
+    {
+      "no": "A3-m",
+      "name": "历史趋势（月粒度）",
+      "path": "/api/trend",
+      "type": "T2 历史分析",
+      "status": 200,
+      "code": 200,
+      "ms": 5,
+      "passed": true,
+      "detail": "北京 month 粒度 64 个点（无重复）"
+    }
+  ]
+}

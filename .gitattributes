@@ -1,0 +1,22 @@
+# 统一换行符：避免在 Windows 上克隆后 .sh 带 CRLF 导致 WSL 里执行报错
+* text=auto
+*.sh   text eol=lf
+*.py   text eol=lf
+*.sql  text eol=lf
+*.md   text eol=lf
+*.svg  text eol=lf
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+*.js   text eol=lf
+*.css  text eol=lf
+
+# 第三方压缩库按二进制处理，避免换行转换改动字节
+*.min.js -text
+
+# 二进制文件不做换行转换
+*.png  binary
+*.jpg  binary
+*.pptx binary
+*.docx binary
+*.zip  binary
+*.gz   binary
